@@ -1,52 +1,79 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-27T14:50:38.794Z",
+  "generatedAt": "2026-02-27T17:54:25.683Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 3,
-    "implemented": 2,
+    "total": 6,
+    "implemented": 6,
     "items": [
       {
         "id": "REQ-1",
-        "summary": "Replace all SVG icon references in frontend/public/manifest.json with actual PNG image files of the correct sizes (48x48, 72x72, 96x96, 128x128, 192x192, 512x512, and a 512x512 maskable variant). Each icon must be a real PNG file placed in frontend/public/ so that it is served with an image/png content-type and is fetchable by browsers and PWA validators.",
-        "status": "missing",
+        "summary": "Remove all icons from the bottom navigation bar (BottomNav.tsx), replacing them with text-only labels for Dashboard, Vehicles, Entry, and Market links.",
+        "status": "implemented",
         "plannedFiles": [
-          "frontend/public/icon-48.png",
-          "frontend/public/icon-72.png",
-          "frontend/public/icon-96.png",
-          "frontend/public/icon-128.png",
-          "frontend/public/icon-192.png",
-          "frontend/public/icon-512.png",
-          "frontend/public/icon-512-maskable.png"
+          "frontend/src/components/BottomNav.tsx"
         ],
-        "matchedFiles": []
+        "matchedFiles": [
+          "frontend/src/components/BottomNav.tsx"
+        ]
       },
       {
         "id": "REQ-2",
-        "summary": "Update frontend/public/manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields (e.g., \"type\": \"image/png\") for every icon entry, removing any SVG icon references.",
+        "summary": "Remove type-specific icons from VehicleCard.tsx so vehicle cards display only the vehicle name, registration number, type badge, and action buttons without any icon graphics.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/public/manifest.json"
+          "frontend/src/components/VehicleCard.tsx"
         ],
         "matchedFiles": [
-          "frontend/public/manifest.json"
+          "frontend/src/components/VehicleCard.tsx"
         ]
       },
       {
         "id": "REQ-3",
-        "summary": "Update the icon link tags in frontend/index.html (apple-touch-icon, favicon, etc.) to reference the new PNG icon files instead of any SVG sources, ensuring all linked icons are fetchable with proper image content-types.",
+        "summary": "Remove icons from each entry row in EntryList.tsx so income/expense entries display category badge, amount, and notes without leading icon graphics.",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/public/apple-touch-icon.png",
-          "frontend/public/favicon.png",
-          "frontend/index.html"
+          "frontend/src/components/EntryList.tsx"
         ],
         "matchedFiles": [
-          "frontend/index.html"
+          "frontend/src/components/EntryList.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Remove the logo/icon from the Header component (Header.tsx), keeping only the app name text and subtitle alongside the CurrencyPicker.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Header.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Header.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Remove the logo/icon from the EmptyState component (EmptyState.tsx), keeping only the message, optional sub-message, and optional action element.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/EmptyState.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/EmptyState.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Remove the logo/icon from the SplashScreen component (SplashScreen.tsx), keeping only the app name and tagline text over the animated background.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/SplashScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/SplashScreen.tsx"
         ]
       }
     ]
@@ -56,15 +83,12 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/index.html",
-    "frontend/public/assets/generated/icon-128.dim_128x128.png",
-    "frontend/public/assets/generated/icon-192.dim_192x192.png",
-    "frontend/public/assets/generated/icon-48.dim_48x48.png",
-    "frontend/public/assets/generated/icon-512-maskable.dim_512x512.png",
-    "frontend/public/assets/generated/icon-512.dim_512x512.png",
-    "frontend/public/assets/generated/icon-72.dim_72x72.png",
-    "frontend/public/assets/generated/icon-96.dim_96x96.png",
-    "frontend/public/manifest.json",
+    "frontend/src/components/BottomNav.tsx",
+    "frontend/src/components/EmptyState.tsx",
+    "frontend/src/components/EntryList.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/SplashScreen.tsx",
+    "frontend/src/components/VehicleCard.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

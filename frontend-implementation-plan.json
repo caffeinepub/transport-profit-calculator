@@ -1,96 +1,95 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Fix web manifest icons to be fetchable with proper image content-type",
+  "title": "Remove icons from app",
   "requirements": [
     {
       "id": "REQ-1",
-      "summary": "Replace all SVG icon references in manifest.json with actual PNG image files covering all required sizes and place them in frontend/public/ so they are served with image/png content-type",
+      "summary": "Remove all icons from the bottom navigation bar, replacing them with text-only labels for Dashboard, Vehicles, Entry, and Market links",
       "acceptanceCriteria": [
-        "All icon paths listed in manifest.json resolve to actual PNG files served with image/png content-type",
-        "PWA manifest validators (e.g., Lighthouse, PWA Builder) report no icon fetch errors",
-        "Icons cover all declared sizes: 48x48, 72x72, 96x96, 128x128, 192x192, 512x512, and a maskable 512x512",
-        "Each PNG icon visually matches the FleetProfit truck/amber brand identity",
-        "The manifest.json icon entries use .png file extensions and correct MIME type declarations"
+        "Bottom navigation bar displays no icon elements — only text labels remain.",
+        "Navigation functionality (routing, active state highlight) is unchanged."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/icon-48.png",
-          "operation": "create",
-          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-48x48.png to frontend/public/icon-48.png so it can be referenced by manifest.json and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/icon-72.png",
-          "operation": "create",
-          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-72x72.png to frontend/public/icon-72.png so it can be referenced by manifest.json and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/icon-96.png",
-          "operation": "create",
-          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-96x96.png to frontend/public/icon-96.png so it can be referenced by manifest.json and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/icon-128.png",
-          "operation": "create",
-          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-128x128.dim_128x128.png to frontend/public/icon-128.png so it can be referenced by manifest.json and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/icon-192.png",
-          "operation": "create",
-          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-192x192.dim_192x192.png to frontend/public/icon-192.png so it can be referenced by manifest.json and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/icon-512.png",
-          "operation": "create",
-          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-512x512.dim_512x512.png to frontend/public/icon-512.png so it can be referenced by manifest.json and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/icon-512-maskable.png",
-          "operation": "create",
-          "description": "Copy the generated maskable PNG icon frontend/public/assets/generated/icon-maskable-512x512.dim_512x512.png to frontend/public/icon-512-maskable.png so it can be referenced by manifest.json with purpose maskable and served with image/png content-type"
+          "path": "frontend/src/components/BottomNav.tsx",
+          "operation": "modify",
+          "description": "Remove all icon components from the navigation links (Dashboard, Vehicles, Entry, Market). Keep only the text labels for each route. Preserve the Link components, route paths, active state highlighting logic, and overall layout structure. Ensure the navigation bar remains functional with text-only labels."
         }
       ]
     },
     {
       "id": "REQ-2",
-      "summary": "Update manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields, removing all SVG icon references",
+      "summary": "Remove type-specific icons from VehicleCard.tsx so vehicle cards display only the vehicle name, registration number, type badge, and action buttons without any icon graphics",
       "acceptanceCriteria": [
-        "Every icon entry in manifest.json has a \"type\": \"image/png\" field",
-        "All icon src paths point to existing PNG files in the public directory",
-        "No SVG files remain as icon sources in the manifest",
-        "The maskable icon entry includes \"purpose\": \"maskable\""
+        "VehicleCard renders no icon elements alongside vehicle type or status.",
+        "Name, registration, type badge, and edit/deactivate buttons are still visible."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/manifest.json",
+          "path": "frontend/src/components/VehicleCard.tsx",
           "operation": "modify",
-          "description": "Replace all icon entries in the icons array with references to the new PNG files (icon-48.png, icon-72.png, icon-96.png, icon-128.png, icon-192.png, icon-512.png) and add icon-512-maskable.png with purpose maskable. Each entry must include the correct sizes field and \"type\": \"image/png\". Remove any existing SVG icon references."
+          "description": "Remove all type-specific icon components that display alongside the vehicle type badge. Keep the vehicle name, registration number, type badge text, active status indicator, and edit/deactivate action buttons intact. Preserve the card layout and styling while removing only the icon graphics."
         }
       ]
     },
     {
       "id": "REQ-3",
-      "summary": "Update icon link tags in index.html to reference the new PNG icon files instead of SVG sources, ensuring all linked icons are fetchable with proper image content-types",
+      "summary": "Remove icons from each entry row in EntryList.tsx so income/expense entries display category badge, amount, and notes without leading icon graphics",
       "acceptanceCriteria": [
-        "apple-touch-icon link tag in index.html points to a valid PNG file",
-        "All icon-related link tags use PNG sources with correct type attributes",
-        "Fetching any linked icon URL returns HTTP 200 with image/png content-type"
+        "Entry list rows contain no icon elements.",
+        "Category badge, formatted amount, notes, and delete button remain."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/apple-touch-icon.png",
-          "operation": "create",
-          "description": "Copy the generated apple-touch-icon PNG frontend/public/assets/generated/apple-touch-icon.dim_180x180.png to frontend/public/apple-touch-icon.png so it can be referenced by the apple-touch-icon link tag in index.html and served with image/png content-type"
-        },
-        {
-          "path": "frontend/public/favicon.png",
-          "operation": "create",
-          "description": "Copy the generated favicon PNG frontend/public/assets/generated/favicon.dim_48x48.png to frontend/public/favicon.png so it can be referenced by favicon link tags in index.html and served with image/png content-type"
-        },
-        {
-          "path": "frontend/index.html",
+          "path": "frontend/src/components/EntryList.tsx",
           "operation": "modify",
-          "description": "Update all icon-related link tags (apple-touch-icon, icon, shortcut icon) to reference the new PNG files (apple-touch-icon.png for apple-touch-icon, favicon.png or icon-192.png for standard icons). Replace any SVG icon references with PNG sources and ensure type attributes are set correctly where applicable."
+          "description": "Remove icon components from each income/expense entry row. Keep the category badge, formatted amount, notes text, and delete button visible. Preserve the list layout and functionality while removing only the leading icon graphics for each entry."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Remove the logo/icon from the Header component, keeping only the app name text and subtitle alongside the CurrencyPicker",
+      "acceptanceCriteria": [
+        "Header displays no icon or logo image.",
+        "App name, subtitle, and CurrencyPicker are still visible."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Remove the FleetProfit logo/icon element from the header. Keep the app name text, subtitle text, and CurrencyPicker component visible. Maintain the sticky header positioning and layout structure while removing only the logo graphic."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Remove the logo/icon from the EmptyState component, keeping only the message, optional sub-message, and optional action element",
+      "acceptanceCriteria": [
+        "EmptyState displays no logo or icon graphic.",
+        "Text message and action element remain."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/EmptyState.tsx",
+          "operation": "modify",
+          "description": "Remove the logo/icon element from the empty state UI. Keep the centered message text, optional sub-message, and optional action element intact. Preserve the empty state layout and styling while removing only the logo graphic."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Remove the logo/icon from the SplashScreen component, keeping only the app name and tagline text over the animated background",
+      "acceptanceCriteria": [
+        "Splash screen displays no icon or logo image.",
+        "App name, tagline, and animated canvas background remain."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SplashScreen.tsx",
+          "operation": "modify",
+          "description": "Remove the app logo/icon element from the splash screen. Keep the app name text, tagline text, and the SplashBackground animated canvas. Preserve the enter/visible/exit animation phases and auto-dismiss timing while removing only the logo graphic."
         }
       ]
     }

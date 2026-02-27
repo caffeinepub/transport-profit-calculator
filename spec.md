@@ -1,11 +1,14 @@
 # Specification
 
 ## Summary
-**Goal:** Fix the PWA web manifest so all icon references point to real PNG files served with the correct `image/png` content-type, resolving PWA validator errors.
+**Goal:** Remove all icon and logo graphics from the app's UI components, leaving only text labels and functional elements.
 
 **Planned changes:**
-- Add PNG icon files (48x48, 72x72, 96x96, 128x128, 192x192, 512x512, and a 512x512 maskable variant) to `frontend/public/`
-- Update `frontend/public/manifest.json` to reference the new PNG files with correct `src`, `sizes`, `type: "image/png"`, and `purpose: "maskable"` fields; remove all SVG icon entries
-- Update icon `<link>` tags in `frontend/index.html` (apple-touch-icon, favicon, etc.) to reference PNG files instead of SVG sources
+- Remove icons from the bottom navigation bar (BottomNav.tsx), keeping only text labels for Dashboard, Vehicles, Entry, and Market.
+- Remove type-specific icons from VehicleCard.tsx, keeping vehicle name, registration, type badge, and action buttons.
+- Remove leading icon graphics from entry rows in EntryList.tsx, keeping category badge, amount, notes, and delete button.
+- Remove the logo/icon from the Header component (Header.tsx), keeping app name, subtitle, and CurrencyPicker.
+- Remove the logo/icon from the EmptyState component (EmptyState.tsx), keeping message text and action element.
+- Remove the logo/icon from the SplashScreen component (SplashScreen.tsx), keeping app name, tagline, and animated background.
 
-**User-visible outcome:** The FleetProfit PWA passes icon validation in Lighthouse and PWA Builder with no icon fetch errors, and all app icons display correctly across browsers and home screen installs.
+**User-visible outcome:** The app displays no icon or logo graphics throughout its UI; all navigation, cards, lists, and screens rely solely on text labels and badges.

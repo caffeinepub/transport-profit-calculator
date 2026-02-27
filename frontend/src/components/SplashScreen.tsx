@@ -60,35 +60,6 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
           transition: 'opacity 0.6s ease-in-out, transform 0.6s ease-in-out',
         }}
       >
-        {/* Logo */}
-        <div
-          style={{
-            opacity: phase === 'enter' ? 0 : 1,
-            transform: phase === 'enter' ? 'translateY(30px) scale(0.85)' : 'translateY(0) scale(1)',
-            transition: 'opacity 0.7s cubic-bezier(0.34,1.56,0.64,1), transform 0.7s cubic-bezier(0.34,1.56,0.64,1)',
-          }}
-        >
-          <div className="relative mb-6">
-            {/* Amber glow ring behind logo */}
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: 'radial-gradient(circle, rgba(245,158,11,0.35) 0%, transparent 70%)',
-                transform: 'scale(1.8)',
-                animation: 'splashGlow 2s ease-in-out infinite alternate',
-              }}
-            />
-            <img
-              src="/assets/generated/fleet-logo.dim_256x256.png"
-              alt="FleetProfit Logo"
-              className="relative w-24 h-24 rounded-2xl shadow-2xl"
-              style={{
-                boxShadow: '0 0 40px rgba(245,158,11,0.4), 0 8px 32px rgba(0,0,0,0.6)',
-              }}
-            />
-          </div>
-        </div>
-
         {/* App name */}
         <div
           style={{
@@ -198,10 +169,6 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onDismiss }) => {
 
       {/* Keyframe styles */}
       <style>{`
-        @keyframes splashGlow {
-          from { opacity: 0.6; transform: scale(1.6); }
-          to   { opacity: 1;   transform: scale(2.0); }
-        }
         @keyframes splashDot {
           0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
           40%            { transform: scale(1.0); opacity: 1;   }

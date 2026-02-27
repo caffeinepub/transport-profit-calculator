@@ -2,10 +2,28 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-update-frontend-public-manifest-json-to-reference-the-new-png-icon-files-with-correct-src-paths-sizes-and-type-fields-e-g-type-image-png-for-every-icon-entry-removing-any-svg-icon-references",
-      "featureTitle": "Update frontend/public/manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields (e.g., \"type\": \"image/png\") for every icon entry, removing any SVG icon references.",
+      "featureId": "feature-remove-all-icons-from-the-bottom-navigation-bar-bottomnav-tsx-replacing-them-with-text-only-labels-for-dashboard-vehicles-entry-and-market-links",
+      "featureTitle": "Remove all icons from the bottom navigation bar (BottomNav.tsx), replacing them with text-only labels for Dashboard, Vehicles, Entry, and Market links.",
       "files": [
-        "frontend/public/manifest.json"
+        "frontend/src/components/BottomNav.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-type-specific-icons-from-vehiclecard-tsx-so-vehicle-cards-display-only-the-vehicle-name-registration-number-type-badge-and-action-buttons-without-any-icon-graphics",
+      "featureTitle": "Remove type-specific icons from VehicleCard.tsx so vehicle cards display only the vehicle name, registration number, type badge, and action buttons without any icon graphics.",
+      "files": [
+        "frontend/src/components/VehicleCard.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -20,10 +38,10 @@
       "confidence": "high"
     },
     {
-      "featureId": "feature-update-the-icon-link-tags-in-frontend-index-html-apple-touch-icon-favicon-etc-to-reference-the-new-png-icon-files-instead-of-any-svg-sources-ensuring-all-linked-icons-are-fetchable-with-proper-image-content-types",
-      "featureTitle": "Update the icon link tags in frontend/index.html (apple-touch-icon, favicon, etc.) to reference the new PNG icon files instead of any SVG sources, ensuring all linked icons are fetchable with proper image content-types.",
+      "featureId": "feature-remove-icons-from-each-entry-row-in-entrylist-tsx-so-income-expense-entries-display-category-badge-amount-and-notes-without-leading-icon-graphics",
+      "featureTitle": "Remove icons from each entry row in EntryList.tsx so income/expense entries display category badge, amount, and notes without leading icon graphics.",
       "files": [
-        "frontend/index.html"
+        "frontend/src/components/EntryList.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -34,6 +52,60 @@
       ],
       "testIds": [
         "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-the-logo-icon-from-the-header-component-header-tsx-keeping-only-the-app-name-text-and-subtitle-alongside-the-currencypicker",
+      "featureTitle": "Remove the logo/icon from the Header component (Header.tsx), keeping only the app name text and subtitle alongside the CurrencyPicker.",
+      "files": [
+        "frontend/src/components/Header.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-the-logo-icon-from-the-emptystate-component-emptystate-tsx-keeping-only-the-message-optional-sub-message-and-optional-action-element",
+      "featureTitle": "Remove the logo/icon from the EmptyState component (EmptyState.tsx), keeping only the message, optional sub-message, and optional action element.",
+      "files": [
+        "frontend/src/components/EmptyState.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-the-logo-icon-from-the-splashscreen-component-splashscreen-tsx-keeping-only-the-app-name-and-tagline-text-over-the-animated-background",
+      "featureTitle": "Remove the logo/icon from the SplashScreen component (SplashScreen.tsx), keeping only the app name and tagline text over the animated background.",
+      "files": [
+        "frontend/src/components/SplashScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
       ],
       "confidence": "high"
     }

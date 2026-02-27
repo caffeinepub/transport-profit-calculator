@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ExternalLink, Fuel, Users, Package, Phone } from 'lucide-react';
 
@@ -34,7 +33,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Payload',
     useCase: 'Heavy Haulage / Mining',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-truck-icon.dim_128x128.png',
+    image: '/assets/generated/market-truck-heavy.dim_600x400.png',
     enquiryUrl: 'https://www.tatamotors.com/products/trucks/',
   },
   {
@@ -48,7 +47,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Payload',
     useCase: 'Goods Transport / Logistics',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-truck-icon.dim_128x128.png',
+    image: '/assets/generated/market-truck-medium.dim_600x400.png',
     enquiryUrl: 'https://www.ashokleyland.com/en/trucks',
   },
   {
@@ -62,7 +61,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Payload',
     useCase: 'Long Haul / Construction',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-truck-icon.dim_128x128.png',
+    image: '/assets/generated/market-truck-heavy.dim_600x400.png',
     enquiryUrl: 'https://www.eicher.in/trucks',
   },
   {
@@ -76,7 +75,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Payload',
     useCase: 'Tipper / Infrastructure',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-truck-icon.dim_128x128.png',
+    image: '/assets/generated/market-truck-light.dim_600x400.png',
     enquiryUrl: 'https://www.mahindratrucks.com/',
   },
 
@@ -92,7 +91,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Load Capacity',
     useCase: 'Last-Mile Delivery / Farm',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-car-icon.dim_128x128.png',
+    image: '/assets/generated/market-car-sedan.dim_600x400.png',
     enquiryUrl: 'https://auto.mahindra.com/pick-up/bolero-pik-up',
   },
   {
@@ -106,7 +105,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Load Capacity',
     useCase: 'Cargo / Rural Transport',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-car-icon.dim_128x128.png',
+    image: '/assets/generated/market-car-sedan.dim_600x400.png',
     enquiryUrl: 'https://www.tatamotors.com/products/commercial-vehicles/',
   },
   {
@@ -120,7 +119,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Capacity',
     useCase: 'Off-Road / Field Operations',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-car-icon.dim_128x128.png',
+    image: '/assets/generated/market-car-suv.dim_600x400.png',
     enquiryUrl: 'https://www.forcemotors.com/gurkha',
   },
   {
@@ -134,7 +133,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Load Capacity',
     useCase: 'Urban Delivery / Small Business',
     fuelType: 'Petrol/CNG',
-    image: '/assets/generated/indian-car-icon.dim_128x128.png',
+    image: '/assets/generated/market-car-sedan.dim_600x400.png',
     enquiryUrl: 'https://auto.mahindra.com/small-commercial-vehicle',
   },
 
@@ -150,7 +149,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Seating',
     useCase: 'Staff / School / City Bus',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-bus-icon.dim_128x128.png',
+    image: '/assets/generated/market-bus-city.dim_600x400.png',
     enquiryUrl: 'https://www.tatamotors.com/products/buses/',
   },
   {
@@ -164,7 +163,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Seating',
     useCase: 'State Transport / City Routes',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-bus-icon.dim_128x128.png',
+    image: '/assets/generated/market-bus-city.dim_600x400.png',
     enquiryUrl: 'https://www.ashokleyland.com/en/buses',
   },
   {
@@ -178,7 +177,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Seating',
     useCase: 'Staff Shuttle / Tourism',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-bus-icon.dim_128x128.png',
+    image: '/assets/generated/market-bus-coach.dim_600x400.png',
     enquiryUrl: 'https://www.forcemotors.com/traveller',
   },
   {
@@ -192,7 +191,7 @@ const vehicles: MarketVehicle[] = [
     keySpecLabel: 'Seating',
     useCase: 'Intercity / Corporate Travel',
     fuelType: 'Diesel',
-    image: '/assets/generated/indian-bus-icon.dim_128x128.png',
+    image: '/assets/generated/market-bus-coach.dim_600x400.png',
     enquiryUrl: 'https://www.eicher.in/buses',
   },
 ];
@@ -270,28 +269,32 @@ const MarketPage: React.FC = () => {
       <div className="px-4 grid grid-cols-1 gap-4">
         {filtered.map(vehicle => (
           <Card key={vehicle.id} className="bg-card border-border overflow-hidden">
-            <CardHeader className="pb-2 pt-4 px-4">
-              <div className="flex items-start gap-3">
-                {/* Vehicle Icon */}
-                <div className="w-14 h-14 rounded-xl bg-muted/50 flex items-center justify-center flex-shrink-0 border border-border">
-                  <img
-                    src={vehicle.image}
-                    alt={vehicle.model}
-                    className="w-10 h-10 object-contain"
-                  />
-                </div>
-                {/* Title & Badge */}
+            {/* Vehicle Image */}
+            <div className="relative w-full h-44 bg-muted/30 overflow-hidden">
+              <img
+                src={vehicle.image}
+                alt={`${vehicle.brand} ${vehicle.model}`}
+                className="w-full h-full object-cover"
+              />
+              {/* Category badge overlay */}
+              <div className="absolute top-2 left-2">
+                <span
+                  className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border backdrop-blur-sm ${categoryColors[vehicle.category]}`}
+                >
+                  {categoryLabels[vehicle.category]}
+                </span>
+              </div>
+              {/* Fuel type badge overlay */}
+              <div className="absolute top-2 right-2">
+                <span className="text-[10px] text-muted-foreground bg-background/80 backdrop-blur-sm px-2 py-0.5 rounded-full border border-border">
+                  {vehicle.fuelType}
+                </span>
+              </div>
+            </div>
+
+            <CardHeader className="pb-2 pt-3 px-4">
+              <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap mb-1">
-                    <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border ${categoryColors[vehicle.category]}`}
-                    >
-                      {categoryLabels[vehicle.category]}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground bg-muted/40 px-2 py-0.5 rounded-full border border-border">
-                      {vehicle.fuelType}
-                    </span>
-                  </div>
                   <CardTitle className="text-sm font-bold text-foreground leading-tight">
                     {vehicle.model}
                   </CardTitle>

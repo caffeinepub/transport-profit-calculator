@@ -1,5 +1,5 @@
 import React from 'react';
-import { Trash2, ArrowUpCircle, ArrowDownCircle } from 'lucide-react';
+import { Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { formatCurrency } from '@/lib/utils';
@@ -41,17 +41,6 @@ const EntryList: React.FC<EntryListProps> = ({ entries, onDelete, deletingId }) 
           key={entry.id}
           className="flex items-center gap-3 bg-card border border-border rounded-xl px-3 py-3 animate-fade-in"
         >
-          <div className={cn(
-            'flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center',
-            entry.entryType === EntryType.income
-              ? 'bg-green-500/15'
-              : 'bg-red-500/15'
-          )}>
-            {entry.entryType === EntryType.income
-              ? <ArrowUpCircle size={16} className="text-green-400" />
-              : <ArrowDownCircle size={16} className="text-red-400" />
-            }
-          </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-foreground truncate">{entry.category}</span>
