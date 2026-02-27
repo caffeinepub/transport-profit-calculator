@@ -1,0 +1,98 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix web manifest icons to be fetchable with proper image content-type",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Replace all SVG icon references in manifest.json with actual PNG image files covering all required sizes and place them in frontend/public/ so they are served with image/png content-type",
+      "acceptanceCriteria": [
+        "All icon paths listed in manifest.json resolve to actual PNG files served with image/png content-type",
+        "PWA manifest validators (e.g., Lighthouse, PWA Builder) report no icon fetch errors",
+        "Icons cover all declared sizes: 48x48, 72x72, 96x96, 128x128, 192x192, 512x512, and a maskable 512x512",
+        "Each PNG icon visually matches the FleetProfit truck/amber brand identity",
+        "The manifest.json icon entries use .png file extensions and correct MIME type declarations"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/icon-48.png",
+          "operation": "create",
+          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-48x48.png to frontend/public/icon-48.png so it can be referenced by manifest.json and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/icon-72.png",
+          "operation": "create",
+          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-72x72.png to frontend/public/icon-72.png so it can be referenced by manifest.json and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/icon-96.png",
+          "operation": "create",
+          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-96x96.png to frontend/public/icon-96.png so it can be referenced by manifest.json and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/icon-128.png",
+          "operation": "create",
+          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-128x128.dim_128x128.png to frontend/public/icon-128.png so it can be referenced by manifest.json and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/icon-192.png",
+          "operation": "create",
+          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-192x192.dim_192x192.png to frontend/public/icon-192.png so it can be referenced by manifest.json and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/icon-512.png",
+          "operation": "create",
+          "description": "Copy the generated PNG icon frontend/public/assets/generated/icon-512x512.dim_512x512.png to frontend/public/icon-512.png so it can be referenced by manifest.json and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/icon-512-maskable.png",
+          "operation": "create",
+          "description": "Copy the generated maskable PNG icon frontend/public/assets/generated/icon-maskable-512x512.dim_512x512.png to frontend/public/icon-512-maskable.png so it can be referenced by manifest.json with purpose maskable and served with image/png content-type"
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Update manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields, removing all SVG icon references",
+      "acceptanceCriteria": [
+        "Every icon entry in manifest.json has a \"type\": \"image/png\" field",
+        "All icon src paths point to existing PNG files in the public directory",
+        "No SVG files remain as icon sources in the manifest",
+        "The maskable icon entry includes \"purpose\": \"maskable\""
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/manifest.json",
+          "operation": "modify",
+          "description": "Replace all icon entries in the icons array with references to the new PNG files (icon-48.png, icon-72.png, icon-96.png, icon-128.png, icon-192.png, icon-512.png) and add icon-512-maskable.png with purpose maskable. Each entry must include the correct sizes field and \"type\": \"image/png\". Remove any existing SVG icon references."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Update icon link tags in index.html to reference the new PNG icon files instead of SVG sources, ensuring all linked icons are fetchable with proper image content-types",
+      "acceptanceCriteria": [
+        "apple-touch-icon link tag in index.html points to a valid PNG file",
+        "All icon-related link tags use PNG sources with correct type attributes",
+        "Fetching any linked icon URL returns HTTP 200 with image/png content-type"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/apple-touch-icon.png",
+          "operation": "create",
+          "description": "Copy the generated apple-touch-icon PNG frontend/public/assets/generated/apple-touch-icon.dim_180x180.png to frontend/public/apple-touch-icon.png so it can be referenced by the apple-touch-icon link tag in index.html and served with image/png content-type"
+        },
+        {
+          "path": "frontend/public/favicon.png",
+          "operation": "create",
+          "description": "Copy the generated favicon PNG frontend/public/assets/generated/favicon.dim_48x48.png to frontend/public/favicon.png so it can be referenced by favicon link tags in index.html and served with image/png content-type"
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update all icon-related link tags (apple-touch-icon, icon, shortcut icon) to reference the new PNG files (apple-touch-icon.png for apple-touch-icon, favicon.png or icon-192.png for standard icons). Replace any SVG icon references with PNG sources and ensure type attributes are set correctly where applicable."
+        }
+      ]
+    }
+  ]
+}

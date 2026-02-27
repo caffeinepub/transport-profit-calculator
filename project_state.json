@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "New project",
+  "architectural_notes": [],
+  "known_issues": [
+    "Web manifest icons are not fetchable or lack proper image content-type, breaking PWA compliance"
+  ],
+  "isFixRequest": true,
+  "imageRequirements": "## Required Images\n- FleetProfit app icon — stylized truck silhouette with upward-trending arrow on a navy background with amber accent, square format (icon-48.dim_48x48.png)\n- FleetProfit app icon — stylized truck silhouette with upward-trending arrow on a navy background with amber accent, square format (icon-72.dim_72x72.png)\n- FleetProfit app icon — stylized truck silhouette with upward-trending arrow on a navy background with amber accent, square format (icon-96.dim_96x96.png)\n- FleetProfit app icon — stylized truck silhouette with upward-trending arrow on a navy background with amber accent, square format (icon-128.dim_128x128.png)\n- FleetProfit app icon — stylized truck silhouette with upward-trending arrow on a navy background with amber accent, square format (icon-192.dim_192x192.png)\n- FleetProfit app icon — stylized truck silhouette with upward-trending arrow on a navy background with amber accent, square format (icon-512.dim_512x512.png)\n- FleetProfit maskable app icon — stylized truck silhouette centered with safe-zone padding on a solid navy background with amber accent, square format suitable for maskable PWA use (icon-512-maskable.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-update-frontend-public-manifest-json-to-reference-the-new-png-icon-files-with-correct-src-paths-sizes-and-type-fields-e-g-type-image-png-for-every-icon-entry-removing-any-svg-icon-references",
+      "title": "Update frontend/public/manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields (e.g., \"type\": \"image/png\") for every icon entry, removing any SVG icon references.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-icon-link-tags-in-frontend-index-html-apple-touch-icon-favicon-etc-to-reference-the-new-png-icon-files-instead-of-any-svg-sources-ensuring-all-linked-icons-are-fetchable-with-proper-image-content-types",
+      "title": "Update the icon link tags in frontend/index.html (apple-touch-icon, favicon, etc.) to reference the new PNG icon files instead of any SVG sources, ensuring all linked icons are fetchable with proper image content-types.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Fix web manifest icons to be fetchable with proper image content-type for PWA compliance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Replace all SVG icon references in frontend/public/manifest.json with actual PNG image files of the correct sizes (48x48, 72x72, 96x96, 128x128, 192x192, 512x512, and a 512x512 maskable variant). Each icon must be a real PNG file placed in frontend/public/ so that it is served with an image/png content-type and is fetchable by browsers and PWA validators.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "FleetProfit",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

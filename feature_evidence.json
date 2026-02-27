@@ -1,0 +1,41 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-frontend-public-manifest-json-to-reference-the-new-png-icon-files-with-correct-src-paths-sizes-and-type-fields-e-g-type-image-png-for-every-icon-entry-removing-any-svg-icon-references",
+      "featureTitle": "Update frontend/public/manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields (e.g., \"type\": \"image/png\") for every icon entry, removing any SVG icon references.",
+      "files": [
+        "frontend/public/manifest.json"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-icon-link-tags-in-frontend-index-html-apple-touch-icon-favicon-etc-to-reference-the-new-png-icon-files-instead-of-any-svg-sources-ensuring-all-linked-icons-are-fetchable-with-proper-image-content-types",
+      "featureTitle": "Update the icon link tags in frontend/index.html (apple-touch-icon, favicon, etc.) to reference the new PNG icon files instead of any SVG sources, ensuring all linked icons are fetchable with proper image content-types.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-27T14:50:38.794Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Replace all SVG icon references in frontend/public/manifest.json with actual PNG image files of the correct sizes (48x48, 72x72, 96x96, 128x128, 192x192, 512x512, and a 512x512 maskable variant). Each icon must be a real PNG file placed in frontend/public/ so that it is served with an image/png content-type and is fetchable by browsers and PWA validators.",
+        "status": "missing",
+        "plannedFiles": [
+          "frontend/public/icon-48.png",
+          "frontend/public/icon-72.png",
+          "frontend/public/icon-96.png",
+          "frontend/public/icon-128.png",
+          "frontend/public/icon-192.png",
+          "frontend/public/icon-512.png",
+          "frontend/public/icon-512-maskable.png"
+        ],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Update frontend/public/manifest.json to reference the new PNG icon files with correct src paths, sizes, and type fields (e.g., \"type\": \"image/png\") for every icon entry, removing any SVG icon references.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/manifest.json"
+        ],
+        "matchedFiles": [
+          "frontend/public/manifest.json"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Update the icon link tags in frontend/index.html (apple-touch-icon, favicon, etc.) to reference the new PNG icon files instead of any SVG sources, ensuring all linked icons are fetchable with proper image content-types.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/apple-touch-icon.png",
+          "frontend/public/favicon.png",
+          "frontend/index.html"
+        ],
+        "matchedFiles": [
+          "frontend/index.html"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.html",
+    "frontend/public/assets/generated/icon-128.dim_128x128.png",
+    "frontend/public/assets/generated/icon-192.dim_192x192.png",
+    "frontend/public/assets/generated/icon-48.dim_48x48.png",
+    "frontend/public/assets/generated/icon-512-maskable.dim_512x512.png",
+    "frontend/public/assets/generated/icon-512.dim_512x512.png",
+    "frontend/public/assets/generated/icon-72.dim_72x72.png",
+    "frontend/public/assets/generated/icon-96.dim_96x96.png",
+    "frontend/public/manifest.json",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
